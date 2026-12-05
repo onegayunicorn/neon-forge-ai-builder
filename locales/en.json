@@ -1,0 +1,233 @@
+{
+  "brand": {
+    "name": "Neon Forge",
+    "sub": "Local AI builder"
+  },
+  "status": { "local": "Local workspace" },
+  "actions": {
+    "install": "Install app",
+    "generate": "Generate",
+    "generating": "Generating…",
+    "clear": "Clear",
+    "remember": "Remember",
+    "view": "View",
+    "enableAdult": "Enable 18+ mode",
+    "disableAdult": "Disable 18+ mode",
+    "refresh": "Refresh catalog",
+    "upload": "Upload manifest",
+    "newModule": "New module",
+    "character": "Open 18+ character creator",
+    "saveCharacter": "Save character module",
+    "connect": "Connect",
+    "commit": "Commit & push to main",
+    "launchPages": "Launch GitHub Pages",
+    "removeModule": "Remove module"
+  },
+  "nav": {
+    "workspace": "Workspace",
+    "studio": "Studio",
+    "models": "Models",
+    "modules": "Modules",
+    "publish": "Publish",
+    "space": "Space",
+    "settings": "Settings"
+  },
+  "repo": { "label": "GitHub identity" },
+  "sidebar": { "note": "Build privately. Ship when ready." },
+  "studio": {
+    "eyebrow": "PRIVATE AI WORKBENCH",
+    "title": "Shape your next intelligence.",
+    "subtitle": "A focused space for local prompts, model experiments, and modules that grow with your repo."
+  },
+  "metrics": {
+    "brain": "Mini brain",
+    "brainHint": "memories stored",
+    "modules": "Modules",
+    "moduleHint": "ready to ship",
+    "mode": "Active mode",
+    "modeHint": "direct + creative",
+    "studio": "Studio",
+    "adult": "18+ mode",
+    "adultHint": "separate creative profile"
+  },
+  "prompt": {
+    "kicker": "GENERATION DECK",
+    "title": "Prompt studio",
+    "ready": "Ready",
+    "hint": "Tip: be specific about the outcome, format, and tone."
+  },
+  "fields": {
+    "model": "Model",
+    "personality": "Personality",
+    "prompt": "Your prompt",
+    "promptPlaceholder": "Describe what you want to build…",
+    "characterName": "Name",
+    "characterNamePlaceholder": "Nova Vale",
+    "characterVibe": "Vibe",
+    "characterVibePlaceholder": "Velvet noir, witty",
+    "characterPrompt": "Character brief",
+    "characterPromptPlaceholder": "Describe the adult fictional character's voice, boundaries, and setting.",
+    "owner": "Owner",
+    "repo": "Repository",
+    "branch": "Branch",
+    "token": "GitHub token",
+    "tokenPlaceholder": "ghp_… or github_pat_…",
+    "tokenHint": "Paste the token itself, not a GitHub URL or the word Bearer.",
+    "commit": "Commit message"
+  },
+  "response": {
+    "empty": "Your generated response will land here.",
+    "emptyHint": "Use the free model or connect your own local runtime.",
+    "loading": "Thinking locally…"
+  },
+  "brain": {
+    "kicker": "REPO MEMORY",
+    "title": "Mini brain",
+    "copy": "Keep useful project context close. Memories are stored locally until you push them.",
+    "empty": "No memories yet",
+    "memoryCount": "memories"
+  },
+  "mode": {
+    "kicker": "PROFILE",
+    "title": "Mature mode",
+    "copy": "A separate creative profile for adults. Self-confirmation only; no age verification.",
+    "enabled": "ON"
+  },
+  "models": {
+    "eyebrow": "MODEL BAY",
+    "title": "Choose your engine.",
+    "subtitle": "Start with a free hosted model, then bring your own local weights when you want full control.",
+    "notice": "Hosted generation needs the miniapps runtime. Local model downloads happen in your own Ollama or compatible runtime.",
+    "uploadKicker": "LOCAL WEIGHTS",
+    "uploadTitle": "Bring your own model",
+    "uploadCopy": "Attach a model manifest or GGUF file to track it in this workspace. The browser does not execute weights directly.",
+    "noUpload": "No local model attached.",
+    "attached": "Attached: ",
+    "selected": "Selected",
+    "use": "Use model"
+  },
+  "modules": {
+    "eyebrow": "MODULE FORGE",
+    "title": "Build the app in layers.",
+    "subtitle": "Add small, portable modules now. Push the manifest when you are ready to grow the repo.",
+    "empty": "No modules yet. Add your first capability.",
+    "defaultDescription": "A new Neon Forge capability."
+  },
+  "builder": {
+    "kicker": "BUILDER RECIPE",
+    "title": "Add a useful brick.",
+    "copy": "Modules are stored as a small manifest so you can connect them to a native app, a PWA, or a hosted page later.",
+    "step1": "Name the capability",
+    "step2": "Describe its input and output",
+    "step3": "Commit the manifest to GitHub"
+  },
+  "character": {
+    "kicker": "18+ CREATIVE PROFILE",
+    "title": "Adult AI character creator",
+    "copy": "Create a mature fictional persona for consensual adult storytelling. Keep it fictional, adult, and separate from your default assistant."
+  },
+  "publish": {
+    "eyebrow": "SHIPYARD",
+    "title": "Publish your workspace.",
+    "subtitle": "Upload the app source tree, mini brain, and module manifest to the main branch, then launch GitHub Pages."
+  },
+  "github": {
+    "kicker": "GITHUB BRIDGE",
+    "title": "Connect a repo",
+    "disconnected": "Not connected",
+    "connected": "Connected",
+    "copy": "Your token stays in memory. The app source files publish at the repo root; brain and module manifests publish under neon-forge/.",
+    "tokenMemory": "Token held in memory only.",
+    "committing": "Creating blobs, tree, and commit…",
+    "pushed": "Pushed app files to main: ",
+    "pagesReady": "Pages link ready"
+  },
+  "hosted": {
+    "kicker": "DELIVERY MODES",
+    "title": "From local to everywhere.",
+    "native": "Native app",
+    "nativeCopy": "Wrap the same modules with Tauri or Electron.",
+    "planned": "Ready to plan",
+    "pwa": "PWA webapp",
+    "pwaCopy": "Install this workspace as an app from a supported browser.",
+    "available": "Available",
+    "pages": "Hosted page",
+    "pagesCopy": "Use GitHub Pages or your preferred static host for the public shell.",
+    "recipe": "Recipe"
+  },
+  "staged": {
+    "kicker": "STAGED FILES",
+    "title": "What will ship",
+    "files": "files"
+  },
+  "settings": {
+    "eyebrow": "CONTROL ROOM",
+    "title": "Tune the voice.",
+    "subtitle": "Personalize how the studio feels without changing your repo structure."
+  },
+  "personality": {
+    "kicker": "PERSONALITY MIXER",
+    "title": "Dial in your assistant.",
+    "copy": "These sliders become guidance for the next generation.",
+    "creative": "Creative",
+    "direct": "Direct",
+    "warm": "Warm",
+    "builder": "Builder",
+    "creativeMode": "Creative",
+    "directMode": "Direct",
+    "warmMode": "Warm"
+  },
+  "integrations": {
+    "kicker": "INTEGRATIONS",
+    "title": "Small tools, one space.",
+    "copy": "Keep your favorite free apps close without making them part of the core assistant.",
+    "ollama": "Local model catalog",
+    "huggingface": "Open model discovery",
+    "github": "Your module home"
+  },
+  "errors": {
+    "storageLoad": "Workspace memory could not be loaded.",
+    "storageSave": "Workspace memory could not be saved.",
+    "emptyPrompt": "Write a prompt first.",
+    "generation": "Generation is unavailable right now. Check the AI runtime or try again.",
+    "adultRequired": "Enable 18+ mode first with the age confirmation.",
+    "characterFields": "Add a character name and brief first.",
+    "githubFields": "Add an owner, repository, and token first.",
+    "githubTokenFormat": "Paste a full GitHub token beginning with ghp_ or github_pat_, without spaces or Bearer.",
+    "githubConnect": "GitHub could not verify that token.",
+    "githubUnauthorized": "GitHub rejected this token. Check that it is complete, active, and not expired.",
+    "githubForbidden": "GitHub accepted the token but denied access. Give it repository Contents read/write access, then try again.",
+    "githubNotFound": "GitHub could not access that repository. Check the owner, repository name, and token repository access.",
+    "githubInvalid": "GitHub rejected the repository request. Check the repository name and token permissions.",
+    "githubNetwork": "GitHub could not be reached. Check your connection, browser privacy settings, or try again.",
+    "githubNotConnected": "Connect GitHub before committing.",
+    "githubCommit": "GitHub could not create the commit. Check the repo, branch, and token permissions."
+  },
+  "toast": {
+    "moduleRemoved": "Module removed.",
+    "modelSelected": "{model} selected.",
+    "generated": "Generation complete.",
+    "remembered": "Prompt remembered in the mini brain.",
+    "moduleAdded": "Module added to the forge.",
+    "adultDisabled": "18+ mode disabled and its session state cleared.",
+    "adultEnabled": "18+ mode enabled for this session.",
+    "characterSaved": "Adult character module saved.",
+    "githubConnected": "GitHub connected for this session.",
+    "githubPushed": "Workspace committed and pushed.",
+    "catalogRefreshed": "Model catalog refreshed.",
+    "modelAttached": "Local model manifest attached.",
+    "profile": "Profile controls are coming to the next forge layer."
+  },
+  "dialogs": {
+    "moduleName": "Name your new module",
+    "moduleDescription": "What does this module do?",
+    "adultConfirm": "Are you 18 or older and choosing to enable a separate mature creative profile?\n\nThis is self-confirmation, not age verification."
+  },
+  "install": {
+    "unavailable": "Use your browser menu to install this PWA when it is offered.",
+    "accepted": "Neon Forge installed.",
+    "dismissed": "Install dismissed.",
+    "failed": "Install could not be started.",
+    "offlineUnavailable": "Offline shell could not be registered in this preview."
+  }
+}

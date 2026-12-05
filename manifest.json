@@ -1,0 +1,10 @@
+{
+  "name": "Neon Forge AI Builder",
+  "short_name": "Neon Forge",
+  "description": "A local AI workspace for prompts, modules, and GitHub publishing.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0712",
+  "theme_color": "#120c20",
+  "categories": ["productivity", "developer", "utilities"]
+}
