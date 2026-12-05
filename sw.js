@@ -1,9 +1,10 @@
-const CACHE_NAME = 'neon-forge-shell-v5';
+const CACHE_NAME = 'neon-forge-shell-v7';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
   './main.js?v=5',
+  './bridge-chat.js?v=1',
   './locales/en.json',
   './miniapp.i18n.json',
   './manifest.json?v=4',

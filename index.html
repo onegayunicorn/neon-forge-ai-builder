@@ -37,6 +37,8 @@
         <div class="sidebar-heading" data-i18n="nav.workspace">Workspace</div>
         <nav class="side-nav">
           <button class="nav-item active" type="button" data-page="studio"><span class="nav-icon">✦</span><span data-i18n="nav.studio">Studio</span></button>
+          <button class="nav-item" type="button" data-page="aurastory"><span class="nav-icon">◇</span><span data-i18n="nav.aurastory">AuraStory</span></button>
+          <button class="nav-item" type="button" data-page="bridge"><span class="nav-icon">↔</span><span data-i18n="nav.bridge">Bridge Chat</span></button>
           <button class="nav-item" type="button" data-page="models"><span class="nav-icon">◈</span><span data-i18n="nav.models">Models</span></button>
           <button class="nav-item" type="button" data-page="modules"><span class="nav-icon">▦</span><span data-i18n="nav.modules">Modules</span></button>
           <button class="nav-item" type="button" data-page="publish"><span class="nav-icon">⌁</span><span data-i18n="nav.publish">Publish</span></button>
@@ -118,6 +120,51 @@
           <section class="panel staged-panel"><div class="panel-header compact"><div><span class="panel-kicker" data-i18n="staged.kicker">STAGED FILES</span><h2 data-i18n="staged.title">What will ship</h2></div><span id="stagedCount">0 files</span></div><div id="stagedFiles" class="staged-files"></div></section>
         </section>
 
+        <section class="page" id="page-aurastory">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow" data-i18n="aurastory.eyebrow">PART TWO · STORY STUDIO</span>
+              <h1 data-i18n="aurastory.title">Give your next world more aura.</h1>
+              <p data-i18n="aurastory.subtitle">Open AuraStory inside the same Neon Forge workspace for writing, role-play, myth, and worldbuilding.</p>
+            </div>
+            <a class="secondary-button" href="https://onegayunicorn.github.io/AuraStory-Creative-Dashboard/" target="_blank" rel="noreferrer" data-i18n="aurastory.open">Open full screen</a>
+          </div>
+          <section class="aura-host panel" aria-label="AuraStory creative dashboard">
+            <div class="aura-host-bar">
+              <div><span class="panel-kicker" data-i18n="aurastory.hostKicker">CONNECTED WORKSPACE</span><strong data-i18n="aurastory.hostTitle">AuraStory Creative Dashboard</strong></div>
+              <span class="connection-state connected" data-i18n="aurastory.hostStatus">Part 2 of 2</span>
+            </div>
+            <iframe class="aura-frame" src="https://onegayunicorn.github.io/AuraStory-Creative-Dashboard/?embedded=1" title="AuraStory Creative Dashboard" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
+            <div class="aura-host-footer"><span data-i18n="aurastory.hostNote">The dashboard is kept in its own repository and opens here as the creative half of this app.</span><a href="https://github.com/onegayunicorn/AuraStory-Creative-Dashboard" target="_blank" rel="noreferrer" data-i18n="aurastory.repo">View AuraStory repository</a></div>
+          </section>
+        </section>
+
+        <section class="page" id="page-bridge">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow" data-i18n="bridge.eyebrow">TWO WORLDS · ONE CONVERSATION</span>
+              <h1 data-i18n="bridge.title">Build it. Storyboard it. Ask both.</h1>
+              <p data-i18n="bridge.subtitle">Bridge AI reads your Neon Forge project context and AuraStory creative brief together, so practical plans and imaginative direction can meet in one chat.</p>
+            </div>
+            <span class="bridge-status" id="bridgeStatus" data-i18n="bridge.statusReady">Both workspaces are ready</span>
+          </div>
+          <div class="bridge-layout">
+            <aside class="panel bridge-context-panel">
+              <div class="panel-header compact"><div><span class="panel-kicker" data-i18n="bridge.contextKicker">CONTEXT BRIDGE</span><h2 data-i18n="bridge.contextTitle">Choose your signals</h2></div><span class="bridge-link-mark">↔</span></div>
+              <label class="source-toggle"><input id="bridgeForgeSource" type="checkbox" checked=""><span><strong data-i18n="bridge.forgeSource">Neon Forge</strong><small data-i18n="bridge.forgeCopy">Memories, modules, model, and personality.</small></span></label>
+              <label class="source-toggle"><input id="bridgeAuraSource" type="checkbox" checked=""><span><strong data-i18n="bridge.auraSource">AuraStory</strong><small data-i18n="bridge.auraCopy">Story brief, characters, scenes, and worldbuilding.</small></span></label>
+              <label class="field bridge-story-field"><span data-i18n="bridge.storyLabel">AuraStory brief</span><textarea id="auraContextInput" rows="7" data-i18n-placeholder="bridge.storyPlaceholder" placeholder="Add the world, characters, scene, or creative question you want Bridge AI to remember…"></textarea></label>
+              <button class="secondary-button full" id="bridgeSaveContextButton" type="button" data-i18n="bridge.saveContext">Save story context</button>
+              <p class="bridge-note" data-i18n="bridge.note">The chat uses the context you choose. It does not read private data from the embedded dashboard automatically.</p>
+            </aside>
+            <section class="panel bridge-chat-panel" aria-label="Bridge AI conversation">
+              <div class="panel-header bridge-chat-header"><div><span class="panel-kicker" data-i18n="bridge.chatKicker">BRIDGE AI</span><h2 data-i18n="bridge.chatTitle">Your shared creative copilot</h2></div><button class="ghost-button" id="bridgeClearButton" type="button" data-i18n="bridge.clear">Clear chat</button></div>
+              <div class="bridge-messages" id="bridgeMessages" aria-live="polite"></div>
+              <div class="bridge-composer"><label class="field"><span data-i18n="bridge.inputLabel">Message Bridge AI</span><textarea id="bridgeInput" rows="3" data-i18n-placeholder="bridge.inputPlaceholder" placeholder="Ask for a launch plan that feels like a story…"></textarea></label><div class="bridge-composer-footer"><small data-i18n="bridge.composerHint">Tip: press Ctrl or Cmd + Enter to send.</small><button class="primary-button" id="bridgeSendButton" type="button"><span aria-hidden="true">↗</span><span data-i18n="bridge.send">Send message</span></button></div></div>
+            </section>
+          </div>
+        </section>
+
         <section class="page" id="page-settings">
           <div class="page-heading"><div><span class="eyebrow" data-i18n="settings.eyebrow">CONTROL ROOM</span><h1 data-i18n="settings.title">Tune the voice.</h1><p data-i18n="settings.subtitle">Personalize how the studio feels without changing your repo structure.</p></div></div>
           <div class="settings-grid"><section class="panel personality-panel"><span class="panel-kicker" data-i18n="personality.kicker">PERSONALITY MIXER</span><h2 data-i18n="personality.title">Dial in your assistant.</h2><p data-i18n="personality.copy">These sliders become guidance for the next generation.</p><div class="slider-field"><div><label for="creativeSlider" data-i18n="personality.creative">Creative</label><output id="creativeValue">72</output></div><input id="creativeSlider" type="range" min="0" max="100" value="72"></div><div class="slider-field"><div><label for="directSlider" data-i18n="personality.direct">Direct</label><output id="directValue">84</output></div><input id="directSlider" type="range" min="0" max="100" value="84"></div><div class="slider-field"><div><label for="warmSlider" data-i18n="personality.warm">Warm</label><output id="warmValue">58</output></div><input id="warmSlider" type="range" min="0" max="100" value="58"></div></section><section class="panel integrations-panel"><span class="panel-kicker" data-i18n="integrations.kicker">INTEGRATIONS</span><h2 data-i18n="integrations.title">Small tools, one space.</h2><p data-i18n="integrations.copy">Keep your favorite free apps close without making them part of the core assistant.</p><div class="integration-list"><a href="https://ollama.com/library" target="_blank" rel="noreferrer"><strong>Ollama Library</strong><small data-i18n="integrations.ollama">Local model catalog</small><span>↗</span></a><a href="https://huggingface.co/models?pipeline_tag=text-generation" target="_blank" rel="noreferrer"><strong>Hugging Face</strong><small data-i18n="integrations.huggingface">Open model discovery</small><span>↗</span></a><a href="https://github.com/onegayunicorn" target="_blank" rel="noreferrer"><strong>onegayunicorn</strong><small data-i18n="integrations.github">Your module home</small><span>↗</span></a></div></section></div>
@@ -127,6 +174,8 @@
 
     <nav class="bottom-nav" aria-label="Mobile navigation">
       <button class="bottom-item active" type="button" data-page="studio"><span>✦</span><small data-i18n="nav.studio">Studio</small></button>
+      <button class="bottom-item" type="button" data-page="aurastory"><span>◇</span><small data-i18n="nav.aurastory">AuraStory</small></button>
+      <button class="bottom-item" type="button" data-page="bridge"><span>↔</span><small data-i18n="nav.bridge">Bridge Chat</small></button>
       <button class="bottom-item" type="button" data-page="models"><span>◈</span><small data-i18n="nav.models">Models</small></button>
       <button class="bottom-item" type="button" data-page="modules"><span>▦</span><small data-i18n="nav.modules">Modules</small></button>
       <button class="bottom-item" type="button" data-page="publish"><span>⌁</span><small data-i18n="nav.publish">Publish</small></button>
@@ -593,5 +642,6 @@
   }
 })();
 </script><script src="https://miniapps.ai/sdk/miniapps-ai-v1.js"></script><script src="https://miniapps.ai/sdk/miniapp-i18n-v1.js"></script><script src="main.js?v=5"></script>
+  <script type="module" src="bridge-chat.js?v=1"></script>
 
 </body></html>

@@ -1,6 +1,6 @@
 const TEXT_MODEL_ID = '1eea8efe-f9bb-4029-b959-346d889e12cc';
 const STORAGE_KEY = 'neonForgeWorkspace';
-const APP_SOURCE_FILES = ['index.html', 'styles.css', 'main.js', 'locales/en.json', 'miniapp.i18n.json', 'manifest.json', 'sw.js', 'icons/icon-192.svg', 'icons/icon-512.svg'];
+const APP_SOURCE_FILES = ['index.html', 'styles.css', 'main.js', 'bridge-chat.js', 'locales/en.json', 'miniapp.i18n.json', 'manifest.json', 'sw.js', 'icons/icon-192.svg', 'icons/icon-512.svg'];
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));
@@ -36,6 +36,7 @@ const standaloneMessages = {
   'errors.adultRequired': 'Enable 18+ mode first with the age confirmation.',
   'errors.characterFields': 'Add a character name and brief first.',
   'errors.githubFields': 'Add an owner, repository, and token first.',
+  'errors.githubConnect': 'GitHub could not verify that token.',
   'errors.githubTokenFormat': 'Paste a full GitHub token beginning with ghp_ or github_pat_, without spaces or Bearer.',
   'errors.githubUnauthorized': 'GitHub rejected this token. Check that it is complete, active, and not expired.',
   'errors.githubForbidden': 'GitHub accepted the token but denied access. Give it repository Contents read/write access, then try again.',
