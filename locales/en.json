@@ -224,7 +224,7 @@
     "adultConfirm": "Are you 18 or older and choosing to enable a separate mature creative profile?\n\nThis is self-confirmation, not age verification."
   },
   "install": {
-    "unavailable": "Use your browser menu to install this PWA when it is offered.",
+    "unavailable": "Open the HTTPS GitHub Pages URL in Chrome or Edge, reload once, then use the browser menu if Install is not offered yet.",
     "accepted": "Neon Forge installed.",
     "dismissed": "Install dismissed.",
     "failed": "Install could not be started.",

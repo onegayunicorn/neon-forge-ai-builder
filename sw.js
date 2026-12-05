@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neon-forge-shell-v2';
+const CACHE_NAME = 'neon-forge-shell-v3';
 const SHELL = [
   './',
   './index.html',
@@ -6,16 +6,17 @@ const SHELL = [
   './main.js',
   './locales/en.json',
   './miniapp.i18n.json',
-  './manifest.json',
+  './manifest.json?v=3',
   './icons/icon-192.svg',
   './icons/icon-512.svg',
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL)),
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(SHELL))
+      .then(() => self.skipWaiting()),
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {

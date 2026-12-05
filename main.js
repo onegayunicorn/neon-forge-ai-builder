@@ -1,6 +1,6 @@
 const TEXT_MODEL_ID = '1eea8efe-f9bb-4029-b959-346d889e12cc';
 const STORAGE_KEY = 'neonForgeWorkspace';
-const APP_SOURCE_FILES = ['index.html', 'styles.css', 'main.js', 'locales/en.json', 'miniapp.i18n.json', 'manifest.json', 'sw.js'];
+const APP_SOURCE_FILES = ['index.html', 'styles.css', 'main.js', 'locales/en.json', 'miniapp.i18n.json', 'manifest.json', 'sw.js', 'icons/icon-192.svg', 'icons/icon-512.svg'];
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));
@@ -565,6 +565,12 @@ async function commitGithub() {
 }
 
 function handleInstall() {
+  const isInstalled = window.matchMedia?.('(display-mode: standalone)').matches
+    || window.navigator.standalone === true;
+  if (isInstalled) {
+    showToast(t('install.accepted'));
+    return;
+  }
   if (!installPrompt) {
     showToast(t('install.unavailable'));
     return;
@@ -613,7 +619,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   bindEvents();
   renderAll();
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
+    navigator.serviceWorker.register('./sw.js', {
+      scope: './',
+      updateViaCache: 'none',
+    }).then((registration) => {
+      registration.update().catch(() => undefined);
+    }).catch(() => {
       showToast(t('install.offlineUnavailable'));
     });
   }
