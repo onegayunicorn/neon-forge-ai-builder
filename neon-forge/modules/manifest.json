@@ -1,0 +1,23 @@
+[
+  {
+    "id": "prompt-studio",
+    "name": "Prompt Studio",
+    "description": "Generate copy, plans, and structured ideas.",
+    "symbol": "✦",
+    "status": "ready"
+  },
+  {
+    "id": "mini-brain",
+    "name": "Mini Brain",
+    "description": "Keep project memories in a portable JSON manifest.",
+    "symbol": "◌",
+    "status": "ready"
+  },
+  {
+    "id": "github-shipyard",
+    "name": "GitHub Shipyard",
+    "description": "Commit the workspace brain and module manifest.",
+    "symbol": "⌁",
+    "status": "ready"
+  }
+]
