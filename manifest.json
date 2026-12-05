@@ -1,31 +1,10 @@
 {
-  "id": "./",
   "name": "Neon Forge AI Builder",
   "short_name": "Neon Forge",
   "description": "A local AI workspace for prompts, modules, and GitHub publishing.",
-  "lang": "en",
-  "dir": "ltr",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone"],
-  "orientation": "portrait-primary",
   "background_color": "#0b0712",
   "theme_color": "#120c20",
-  "categories": ["productivity", "developer", "utilities"],
-  "prefer_related_applications": false,
-  "icons": [
-    {
-      "src": "./icons/icon-192.svg",
-      "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "./icons/icon-512.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "categories": ["productivity", "developer", "utilities"]
 }
