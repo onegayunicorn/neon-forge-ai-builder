@@ -1,12 +1,12 @@
-const CACHE_NAME = 'neon-forge-shell-v4';
+const CACHE_NAME = 'neon-forge-shell-v5';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
-  './main.js',
+  './main.js?v=5',
   './locales/en.json',
   './miniapp.i18n.json',
-  './manifest.json?v=3',
+  './manifest.json?v=4',
   './icons/icon-192.svg',
   './icons/icon-512.svg',
 ];

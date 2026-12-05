@@ -4,7 +4,82 @@ const APP_SOURCE_FILES = ['index.html', 'styles.css', 'main.js', 'locales/en.jso
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));
-const t = (key, values) => window.miniappI18n?.t(key, values) ?? key;
+const standaloneMessages = {
+  'actions.disableAdult': 'Disable 18+ mode',
+  'actions.enableAdult': 'Enable 18+ mode',
+  'actions.generate': 'Generate',
+  'actions.generating': 'Generating…',
+  'actions.removeModule': 'Remove module',
+  'personality.builder': 'Builder',
+  'personality.creativeMode': 'Creative',
+  'personality.directMode': 'Direct',
+  'personality.warmMode': 'Warm',
+  'metrics.adult': '18+ mode',
+  'metrics.studio': 'Studio',
+  'metrics.adultHint': 'separate creative profile',
+  'metrics.modeHint': 'direct + creative',
+  'mode.enabled': 'ON',
+  'brain.memoryCount': 'memories',
+  'brain.empty': 'No memories yet',
+  'modules.empty': 'No modules yet. Add your first capability.',
+  'modules.defaultDescription': 'A new Neon Forge capability.',
+  'models.selected': 'Selected',
+  'models.use': 'Use model',
+  'models.attached': 'Attached: ',
+  'models.noUpload': 'No local model attached.',
+  'staged.files': 'files',
+  'response.loading': 'Thinking locally…',
+  'errors.storageLoad': 'Workspace memory could not be loaded.',
+  'errors.storageSave': 'Workspace memory could not be saved.',
+  'errors.emptyPrompt': 'Write a prompt first.',
+  'errors.generation': 'Generation is unavailable right now. Check the AI runtime or try again.',
+  'errors.adultRequired': 'Enable 18+ mode first with the age confirmation.',
+  'errors.characterFields': 'Add a character name and brief first.',
+  'errors.githubFields': 'Add an owner, repository, and token first.',
+  'errors.githubTokenFormat': 'Paste a full GitHub token beginning with ghp_ or github_pat_, without spaces or Bearer.',
+  'errors.githubUnauthorized': 'GitHub rejected this token. Check that it is complete, active, and not expired.',
+  'errors.githubForbidden': 'GitHub accepted the token but denied access. Give it repository Contents read/write access, then try again.',
+  'errors.githubNotFound': 'GitHub could not access that repository. Check the owner, repository name, and token repository access.',
+  'errors.githubInvalid': 'GitHub rejected the repository request. Check the repository name and token permissions.',
+  'errors.githubNetwork': 'GitHub could not be reached. Check your connection, browser privacy settings, or try again.',
+  'errors.githubNotConnected': 'Connect GitHub before committing.',
+  'errors.githubCommit': 'GitHub could not create the commit. Check the repo, branch, and token permissions.',
+  'toast.moduleRemoved': 'Module removed.',
+  'toast.modelSelected': '{model} selected.',
+  'toast.generated': 'Generation complete.',
+  'toast.remembered': 'Prompt remembered in the mini brain.',
+  'toast.moduleAdded': 'Module added to the forge.',
+  'toast.adultDisabled': '18+ mode disabled and its session state cleared.',
+  'toast.adultEnabled': '18+ mode enabled for this session.',
+  'toast.characterSaved': 'Adult character module saved.',
+  'toast.githubConnected': 'GitHub connected for this session.',
+  'toast.githubPushed': 'Workspace committed and pushed.',
+  'toast.catalogRefreshed': 'Model catalog refreshed.',
+  'toast.modelAttached': 'Local model manifest attached.',
+  'dialogs.moduleName': 'Name your new module',
+  'dialogs.moduleDescription': 'What does this module do?',
+  'dialogs.adultConfirm': 'Are you 18 or older and choosing to enable a separate mature creative profile?\n\nThis is self-confirmation, not age verification.',
+  'github.disconnected': 'Not connected',
+  'github.connected': 'Connected',
+  'github.tokenMemory': 'Token held in memory only.',
+  'github.committing': 'Creating blobs, tree, and commit…',
+  'github.pushed': 'Pushed app files to main: ',
+  'github.pagesReady': 'Pages link ready',
+  'install.unavailable': 'Open the HTTPS GitHub Pages URL in Chrome or Edge, reload once, then use the browser menu if Install is not offered yet.',
+  'install.accepted': 'Neon Forge installed.',
+  'install.dismissed': 'Install dismissed.',
+  'install.failed': 'Install could not be started.',
+  'install.offlineUnavailable': 'Offline shell could not be registered in this preview.',
+};
+
+const t = (key, values) => {
+  const localized = window.miniappI18n?.t?.(key, values);
+  let message = localized && localized !== key ? localized : standaloneMessages[key] || key;
+  if (values && typeof message === 'string') {
+    Object.entries(values).forEach(([name, value]) => { message = message.replaceAll(`{${name}}`, String(value)); });
+  }
+  return message;
+};
 
 const catalogModels = [
   { id: TEXT_MODEL_ID, title: 'DeepSeek V4.1 Flash Instant', tag: 'Free · 1 credit', description: 'Fast hosted generation for everyday prompts, writing, and builder recipes.', capability: 'text → text' },
