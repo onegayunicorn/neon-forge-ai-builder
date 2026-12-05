@@ -40,6 +40,7 @@
           <button class="nav-item" type="button" data-page="aurastory"><span class="nav-icon">◇</span><span data-i18n="nav.aurastory">AuraStory</span></button>
           <button class="nav-item" type="button" data-page="bridge"><span class="nav-icon">↔</span><span data-i18n="nav.bridge">Bridge Chat</span></button>
           <button class="nav-item" type="button" data-page="models"><span class="nav-icon">◈</span><span data-i18n="nav.models">Models</span></button>
+          <button class="nav-item" type="button" data-page="minds"><span class="nav-icon">M</span><span data-i18n="nav.minds">Minds</span></button>
           <button class="nav-item" type="button" data-page="modules"><span class="nav-icon">▦</span><span data-i18n="nav.modules">Modules</span></button>
           <button class="nav-item" type="button" data-page="publish"><span class="nav-icon">⌁</span><span data-i18n="nav.publish">Publish</span></button>
         </nav>
@@ -108,6 +109,23 @@
           <div class="upload-panel panel"><div><span class="panel-kicker" data-i18n="models.uploadKicker">LOCAL WEIGHTS</span><h2 data-i18n="models.uploadTitle">Bring your own model</h2><p data-i18n="models.uploadCopy">Attach a model manifest or GGUF file to track it in this workspace. The browser does not execute weights directly.</p></div><label class="upload-button"><span aria-hidden="true">＋</span><span data-i18n="actions.upload">Upload manifest</span><input id="modelUpload" type="file" accept=".gguf,.json,.yaml,.yml,.txt"></label><p class="upload-status" id="uploadStatus">No local model attached.</p></div>
         </section>
 
+        <section class="page" id="page-minds">
+          <div class="page-heading minds-heading">
+            <div><span class="eyebrow" data-i18n="minds.eyebrow">VENICE MINDS DIRECTORY</span><h1 data-i18n="minds.title">Find the right Mind for the moment.</h1><p data-i18n="minds.subtitle">Browse the catalog you supplied, filter it by purpose, and turn any Mind description into a safe starting brief for Prompt Studio.</p></div>
+            <div class="minds-count"><strong id="mindsSummary">0 Minds</strong><small data-i18n="minds.summary">cataloged locally</small></div>
+          </div>
+          <section class="panel minds-toolbar" aria-label="Mind filters">
+            <label class="field minds-search"><span data-i18n="minds.searchLabel">Search Minds</span><input id="mindsSearch" type="search" data-i18n-placeholder="minds.searchPlaceholder" placeholder="Search names, descriptions, or categories…"></label>
+            <label class="field"><span data-i18n="minds.accessLabel">Access</span><select id="mindsAccess"><option value="all" data-i18n="minds.allAccess">All access</option><option value="private" data-i18n="minds.private">Private</option><option value="anon" data-i18n="minds.anon">Anon</option></select></label>
+            <label class="field"><span data-i18n="minds.tierLabel">Tier</span><select id="mindsPremium"><option value="all" data-i18n="minds.allTiers">All tiers</option><option value="premium" data-i18n="minds.premium">Premium</option><option value="free" data-i18n="minds.free">Free</option></select></label>
+            <label class="field"><span data-i18n="minds.categoryLabel">Category</span><select id="mindsCategory"></select></label>
+          </section>
+          <div class="minds-list-header"><span id="mindsResultCount">0 results</span><span class="minds-source" data-i18n="minds.source">Seeded from your pasted catalog</span></div>
+          <div class="minds-grid" id="mindsGrid"></div>
+          <div class="panel minds-empty" id="mindsEmpty" hidden=""><span class="mind-empty-mark">?</span><h2 data-i18n="minds.emptyTitle">No match yet.</h2><p data-i18n="minds.emptyCopy">Try a broader search or reset one of the filters.</p></div>
+          <section class="panel minds-import-panel"><div><span class="panel-kicker" data-i18n="minds.importKicker">CATALOG IMPORT</span><h2 data-i18n="minds.importTitle">Add the rest of your list</h2><p data-i18n="minds.importCopy">Paste any remaining catalog text here. The importer keeps names and descriptions as data; it does not execute pasted instructions.</p></div><textarea id="mindsImportInput" rows="5" data-i18n-placeholder="minds.importPlaceholder" placeholder="Paste catalog text here…"></textarea><div class="action-row"><button class="secondary-button" id="mindsImportButton" type="button" data-i18n="minds.importButton">Import catalog text</button><span class="inline-status" id="mindsImportStatus" aria-live="polite"></span></div></section>
+        </section>
+
         <section class="page" id="page-modules">
           <div class="page-heading"><div><span class="eyebrow" data-i18n="modules.eyebrow">MODULE FORGE</span><h1 data-i18n="modules.title">Build the app in layers.</h1><p data-i18n="modules.subtitle">Add small, portable modules now. Push the manifest when you are ready to grow the repo.</p></div><button class="primary-button" id="newModuleButton" type="button"><span aria-hidden="true">＋</span><span data-i18n="actions.newModule">New module</span></button></div>
           <div class="module-layout"><div class="module-list" id="moduleList"></div><section class="panel builder-panel"><span class="panel-kicker" data-i18n="builder.kicker">BUILDER RECIPE</span><h2 data-i18n="builder.title">Add a useful brick.</h2><p data-i18n="builder.copy">Modules are stored as a small manifest so you can connect them to a native app, a PWA, or a hosted page later.</p><div class="recipe-list"><div><span class="recipe-number">01</span><span data-i18n="builder.step1">Name the capability</span></div><div><span class="recipe-number">02</span><span data-i18n="builder.step2">Describe its input and output</span></div><div><span class="recipe-number">03</span><span data-i18n="builder.step3">Commit the manifest to GitHub</span></div></div><button class="ghost-button full" id="adultCharacterButton" type="button" data-i18n="actions.character">Open 18+ character creator</button></section></div>
@@ -146,7 +164,7 @@
               <h1 data-i18n="bridge.title">Build it. Storyboard it. Ask both.</h1>
               <p data-i18n="bridge.subtitle">Bridge AI reads your Neon Forge project context and AuraStory creative brief together, so practical plans and imaginative direction can meet in one chat.</p>
             </div>
-            <span class="bridge-status" id="bridgeStatus" data-i18n="bridge.statusReady">Both workspaces are ready</span>
+            <span class="bridge-status" id="bridgeStatus">Both workspaces are ready</span>
           </div>
           <div class="bridge-layout">
             <aside class="panel bridge-context-panel">
@@ -177,11 +195,19 @@
       <button class="bottom-item" type="button" data-page="aurastory"><span>◇</span><small data-i18n="nav.aurastory">AuraStory</small></button>
       <button class="bottom-item" type="button" data-page="bridge"><span>↔</span><small data-i18n="nav.bridge">Bridge Chat</small></button>
       <button class="bottom-item" type="button" data-page="models"><span>◈</span><small data-i18n="nav.models">Models</small></button>
+      <button class="bottom-item" type="button" data-page="minds"><span>M</span><small data-i18n="nav.mindsShort">Minds</small></button>
       <button class="bottom-item" type="button" data-page="modules"><span>▦</span><small data-i18n="nav.modules">Modules</small></button>
       <button class="bottom-item" type="button" data-page="publish"><span>⌁</span><small data-i18n="nav.publish">Publish</small></button>
       <button class="bottom-item" type="button" data-page="settings"><span>◎</span><small data-i18n="nav.settings">Settings</small></button>
     </nav>
   </div>
+  <div class="mind-detail-backdrop" id="mindDetail" hidden="">
+    <section class="mind-detail panel" role="dialog" aria-modal="true" aria-labelledby="mindDetailTitle">
+      <div class="panel-header"><div><span class="panel-kicker" data-i18n="minds.detailKicker">MIND PROFILE</span><h2 id="mindDetailTitle">Mind</h2></div><button class="icon-button" id="mindDetailClose" type="button" data-i18n-aria-label="minds.close" aria-label="Close details">×</button></div>
+      <div class="mind-detail-mark" id="mindDetailCode">M</div><p id="mindDetailDescription"></p><div class="mind-detail-meta"><span id="mindDetailAccess"></span><span id="mindDetailCategory"></span></div><div class="action-row"><button class="primary-button" id="mindUseButton" type="button" data-i18n="minds.use">Use in Prompt Studio</button><button class="ghost-button" id="mindCopyButton" type="button" data-i18n="minds.copy">Copy brief</button></div>
+    </section>
+  </div>
+  <textarea id="mindsCopyFallback" class="visually-hidden" aria-hidden="true"></textarea>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   
 <script>
@@ -641,7 +667,9 @@
     setTimeout(signalReady, 100);
   }
 })();
-</script><script src="https://miniapps.ai/sdk/miniapps-ai-v1.js"></script><script src="https://miniapps.ai/sdk/miniapp-i18n-v1.js"></script><script src="main.js?v=5"></script>
+</script><script src="https://miniapps.ai/sdk/miniapps-ai-v1.js"></script><script src="https://miniapps.ai/sdk/miniapp-i18n-v1.js"></script><script src="workspace-config.js?v=1"></script>
+  <script src="main.js?v=6"></script>
   <script type="module" src="bridge-chat.js?v=1"></script>
+  <script type="module" src="minds-directory.js?v=1"></script>
 
 </body></html>
